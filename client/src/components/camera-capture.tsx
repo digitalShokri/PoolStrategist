@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Camera, Image, History, Zap, Grid3x3, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 
 interface CameraCaptureProps {
   onCapture: (imageData: string) => void;
@@ -14,6 +15,7 @@ export default function CameraCapture({ onCapture }: CameraCaptureProps) {
   const [showGrid, setShowGrid] = useState(false);
   const [facingMode, setFacingMode] = useState<"user" | "environment">("environment");
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     startCamera();
@@ -172,6 +174,7 @@ export default function CameraCapture({ onCapture }: CameraCaptureProps) {
           
           <button 
             className="w-12 h-12 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
+            onClick={() => setLocation("/history")}
             data-testid="button-history"
           >
             <History className="w-6 h-6 text-muted-foreground" />
